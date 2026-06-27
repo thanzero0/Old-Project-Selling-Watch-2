@@ -1,0 +1,2791 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Horologieva | Where Time Tells a Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* CSS Reset & Base Styles */
+      :root {
+        --primary: #000000;
+        --secondary: #ffffff;
+        --accent: #d4af37;
+        --accent-dark: #cd7f32;
+        --gray-light: #f5f5f5;
+        --gray-medium: #e0e0e0;
+        --gray-dark: #333333;
+        --font-serif: "Cormorant Garamond", serif;
+        --font-sans: "Inter", sans-serif;
+        --transition: all 0.3s ease;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        color: var(--primary);
+        background-color: var(--secondary);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* Typography */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: var(--font-serif);
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+
+      .text-accent {
+        color: var(--accent);
+      }
+
+      /* Buttons & CTA */
+      .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        font-family: var(--font-sans);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: none;
+        cursor: pointer;
+        transition: var(--transition);
+        font-size: 14px;
+      }
+
+      .btn-primary {
+        background-color: var(--accent);
+        color: var(--primary);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--accent-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border: 1px solid var(--primary);
+        color: var(--primary);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--primary);
+        color: var(--secondary);
+      }
+
+      /* Layout & Grid */
+      .container {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+        font-size: 2.5rem;
+        position: relative;
+      }
+
+      .section-title:after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 2px;
+        background-color: var(--accent);
+        margin: 20px auto 0;
+      }
+
+      .grid {
+        display: grid;
+        gap: 30px;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      /* Header & Navigation */
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px 0;
+        transition: var(--transition);
+      }
+
+      .header.scrolled {
+        background-color: var(--secondary);
+        box-shadow: var(--shadow-sm);
+        padding: 10px 0;
+      }
+
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-family: var(--font-serif);
+        font-size: 1.8rem;
+        font-weight: 700;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      .nav-list {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-link {
+        font-family: var(--font-serif);
+        font-weight: 500;
+        font-size: 1.1rem;
+        position: relative;
+        transition: var(--transition);
+      }
+
+      .nav-link:after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background-color: var(--accent);
+        transition: var(--transition);
+      }
+
+      .nav-link:hover:after {
+        width: 100%;
+      }
+
+      .nav-icons {
+        display: flex;
+        gap: 20px;
+      }
+
+      .nav-icon {
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .nav-icon:hover {
+        color: var(--accent);
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+        margin-top: -80px;
+      }
+
+      .hero-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.3);
+      }
+
+      .hero-content {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: var(--secondary);
+        position: relative;
+        z-index: 1;
+        padding: 0 20px;
+      }
+
+      .hero-title {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 40px;
+        max-width: 700px;
+        font-family: var(--font-serif);
+        font-weight: 300;
+      }
+
+      /* Featured Collections */
+      .collection-card {
+        position: relative;
+        overflow: hidden;
+        height: 400px;
+        cursor: pointer;
+      }
+
+      .collection-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .collection-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 30px;
+        color: var(--secondary);
+        transition: var(--transition);
+      }
+
+      .collection-name {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+        transform: translateY(20px);
+        transition: var(--transition);
+        opacity: 0;
+      }
+
+      .collection-desc {
+        transform: translateY(20px);
+        transition: var(--transition);
+        opacity: 0;
+        transition-delay: 0.1s;
+      }
+
+      .collection-card:hover .collection-img {
+        transform: scale(1.05);
+      }
+
+      .collection-card:hover .collection-name,
+      .collection-card:hover .collection-desc {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* New Arrivals */
+      .new-arrivals {
+        background-color: var(--gray-light);
+      }
+
+      .product-slider {
+        position: relative;
+        padding: 0 40px;
+      }
+
+      .slider-container {
+        overflow: hidden;
+      }
+
+      .slider-track {
+        display: flex;
+        gap: 20px;
+        transition: transform 0.5s ease;
+      }
+
+      .product-card {
+        min-width: 280px;
+        background-color: var(--secondary);
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .product-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-5px);
+      }
+
+      .product-img-container {
+        height: 300px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .product-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .product-card:hover .product-img {
+        transform: scale(1.05);
+      }
+
+      .product-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background-color: var(--accent);
+        color: var(--primary);
+        padding: 5px 10px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .product-info {
+        padding: 20px;
+      }
+
+      .product-brand {
+        font-size: 0.9rem;
+        color: var(--gray-dark);
+        margin-bottom: 5px;
+      }
+
+      .product-name {
+        font-family: var(--font-serif);
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+      }
+
+      .product-price {
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+
+      .product-actions {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .quick-view-btn {
+        background: none;
+        border: none;
+        font-size: 0.9rem;
+        text-decoration: underline;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .quick-view-btn:hover {
+        color: var(--accent);
+      }
+
+      .add-to-cart-btn {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .add-to-cart-btn:hover {
+        color: var(--accent);
+      }
+
+      .slider-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 40px;
+        height: 40px;
+        background-color: var(--secondary);
+        border: 1px solid var(--gray-medium);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: var(--transition);
+        z-index: 10;
+      }
+
+      .slider-btn:hover {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: var(--secondary);
+      }
+
+      .slider-prev {
+        left: 0;
+      }
+
+      .slider-next {
+        right: 0;
+      }
+
+      /* Brand Spotlight */
+      .brand-spotlight {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+      }
+
+      .brand-logo-container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+      }
+
+      .brand-logo {
+        max-width: 300px;
+        filter: grayscale(100%);
+        transition: var(--transition);
+      }
+
+      .brand-logo:hover {
+        filter: grayscale(0%);
+      }
+
+      .brand-info {
+        flex: 1;
+      }
+
+      .brand-name {
+        font-size: 2rem;
+        margin-bottom: 20px;
+      }
+
+      .brand-desc {
+        margin-bottom: 30px;
+        line-height: 1.8;
+      }
+
+      /* From The Journal */
+      .journal-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .journal-card {
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+      }
+
+      .journal-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-5px);
+      }
+
+      .journal-img {
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .journal-content {
+        padding: 20px;
+      }
+
+      .journal-date {
+        font-size: 0.8rem;
+        color: var(--gray-dark);
+        margin-bottom: 10px;
+      }
+
+      .journal-title {
+        font-family: var(--font-serif);
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+      }
+
+      .journal-excerpt {
+        margin-bottom: 15px;
+        color: var(--gray-dark);
+      }
+
+      .read-more {
+        font-size: 0.9rem;
+        text-decoration: underline;
+        transition: var(--transition);
+      }
+
+      .read-more:hover {
+        color: var(--accent);
+      }
+
+      /* Testimonials */
+      .testimonials {
+        background-color: var(--gray-light);
+      }
+
+      .testimonial-slider {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .testimonial-slide {
+        text-align: center;
+        padding: 0 40px;
+      }
+
+      .testimonial-quote {
+        font-family: var(--font-serif);
+        font-size: 1.5rem;
+        font-style: italic;
+        margin-bottom: 30px;
+        line-height: 1.8;
+      }
+
+      .testimonial-author {
+        font-weight: 600;
+      }
+
+      .testimonial-role {
+        font-size: 0.9rem;
+        color: var(--gray-dark);
+      }
+
+      .testimonial-dots {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+      }
+
+      .testimonial-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: var(--gray-medium);
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .testimonial-dot.active {
+        background-color: var(--accent);
+      }
+
+      /* Footer */
+      .footer {
+        background-color: var(--primary);
+        color: var(--secondary);
+        padding: 60px 0 30px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        margin-bottom: 60px;
+      }
+
+      .footer-title {
+        font-family: var(--font-serif);
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .footer-title:after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 40px;
+        height: 1px;
+        background-color: var(--accent);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .footer-link {
+        transition: var(--transition);
+      }
+
+      .footer-link:hover {
+        color: var(--accent);
+        transform: translateX(5px);
+      }
+
+      .footer-newsletter p {
+        margin-bottom: 20px;
+      }
+
+      .newsletter-form {
+        display: flex;
+      }
+
+      .newsletter-input {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        font-family: inherit;
+      }
+
+      .newsletter-input:focus {
+        outline: 2px solid var(--accent);
+      }
+
+      .newsletter-btn {
+        background-color: var(--accent);
+        color: var(--primary);
+        border: none;
+        padding: 0 20px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .newsletter-btn:hover {
+        background-color: var(--accent-dark);
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 20px;
+      }
+
+      .social-link {
+        font-size: 1.2rem;
+        transition: var(--transition);
+      }
+
+      .social-link:hover {
+        color: var(--accent);
+      }
+
+      /* Quick View Modal */
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+
+      .modal.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-container {
+        background-color: var(--secondary);
+        width: 90%;
+        max-width: 1000px;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        padding: 40px;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .modal-close:hover {
+        color: var(--accent);
+      }
+
+      .modal-content {
+        display: flex;
+        gap: 40px;
+      }
+
+      .modal-images {
+        flex: 1;
+      }
+
+      .modal-main-img {
+        width: 100%;
+        height: 400px;
+        object-fit: contain;
+        margin-bottom: 20px;
+      }
+
+      .modal-thumbnails {
+        display: flex;
+        gap: 10px;
+      }
+
+      .modal-thumbnail {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        cursor: pointer;
+        border: 1px solid var(--gray-medium);
+        transition: var(--transition);
+      }
+
+      .modal-thumbnail:hover {
+        border-color: var(--accent);
+      }
+
+      .modal-info {
+        flex: 1;
+      }
+
+      .modal-brand {
+        font-size: 0.9rem;
+        color: var(--gray-dark);
+        margin-bottom: 5px;
+      }
+
+      .modal-name {
+        font-family: var(--font-serif);
+        font-size: 2rem;
+        margin-bottom: 20px;
+      }
+
+      .modal-price {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 30px;
+      }
+
+      .modal-desc {
+        margin-bottom: 30px;
+        line-height: 1.8;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .quantity-selector {
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--gray-medium);
+      }
+
+      .quantity-btn {
+        background: none;
+        border: none;
+        padding: 10px 15px;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .quantity-input {
+        width: 50px;
+        text-align: center;
+        border: none;
+        border-left: 1px solid var(--gray-medium);
+        border-right: 1px solid var(--gray-medium);
+        padding: 10px;
+        font-family: inherit;
+      }
+
+      .wishlist-btn {
+        background: none;
+        border: 1px solid var(--gray-medium);
+        padding: 0 20px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .wishlist-btn:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .modal-specs {
+        margin-bottom: 30px;
+      }
+
+      .spec-row {
+        display: flex;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--gray-light);
+      }
+
+      .spec-name {
+        flex: 1;
+        font-weight: 600;
+      }
+
+      .spec-value {
+        flex: 1;
+      }
+
+      /* Shop Page */
+      .shop-header {
+        background-color: var(--gray-light);
+        padding: 60px 0;
+        text-align: center;
+      }
+
+      .shop-container {
+        display: flex;
+        gap: 40px;
+        padding: 40px 0;
+      }
+
+      .shop-sidebar {
+        width: 250px;
+      }
+
+      .filter-section {
+        margin-bottom: 30px;
+      }
+
+      .filter-title {
+        font-family: var(--font-serif);
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--gray-medium);
+      }
+
+      .filter-group {
+        margin-bottom: 20px;
+      }
+
+      .filter-group-title {
+        font-weight: 600;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .filter-options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .filter-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .filter-checkbox {
+        width: 16px;
+        height: 16px;
+      }
+
+      .price-range {
+        width: 100%;
+        height: 4px;
+        background-color: var(--gray-medium);
+        margin-top: 20px;
+        position: relative;
+      }
+
+      .price-range-fill {
+        position: absolute;
+        height: 100%;
+        background-color: var(--accent);
+        left: 0%;
+        right: 100%;
+      }
+
+      .price-handle {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: var(--accent);
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: grab;
+      }
+
+      .price-handle.min {
+        left: 0%;
+      }
+
+      .price-handle.max {
+        left: 100%;
+      }
+
+      .price-values {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+      }
+
+      .shop-main {
+        flex: 1;
+      }
+
+      .shop-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .view-options {
+        display: flex;
+        gap: 15px;
+      }
+
+      .view-btn {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+        color: var(--gray-medium);
+        transition: var(--transition);
+      }
+
+      .view-btn.active {
+        color: var(--accent);
+      }
+
+      .sort-select {
+        padding: 8px 12px;
+        border: 1px solid var(--gray-medium);
+        font-family: inherit;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .products-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .product-card-list {
+        display: flex;
+        gap: 30px;
+        padding: 20px;
+        border: 1px solid var(--gray-light);
+        transition: var(--transition);
+      }
+
+      .product-card-list:hover {
+        box-shadow: var(--shadow-sm);
+      }
+
+      .product-img-container-list {
+        width: 200px;
+        height: 200px;
+      }
+
+      .product-info-list {
+        flex: 1;
+      }
+
+      .product-actions-list {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .load-more {
+        text-align: center;
+        margin-top: 50px;
+      }
+
+      /* Product Detail Page */
+      .product-detail {
+        padding: 60px 0;
+      }
+
+      .product-container {
+        display: flex;
+        gap: 50px;
+      }
+
+      .product-gallery {
+        flex: 1;
+      }
+
+      .product-main-img {
+        width: 100%;
+        height: 500px;
+        object-fit: contain;
+        margin-bottom: 20px;
+        cursor: zoom-in;
+      }
+
+      .product-thumbnails {
+        display: flex;
+        gap: 10px;
+      }
+
+      .product-thumbnail {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        cursor: pointer;
+        border: 1px solid var(--gray-medium);
+        transition: var(--transition);
+      }
+
+      .product-thumbnail:hover {
+        border-color: var(--accent);
+      }
+
+      .product-info-detail {
+        flex: 1;
+        position: sticky;
+        top: 100px;
+        align-self: flex-start;
+      }
+
+      .product-brand-detail {
+        font-size: 0.9rem;
+        color: var(--gray-dark);
+        margin-bottom: 5px;
+      }
+
+      .product-name-detail {
+        font-family: var(--font-serif);
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+
+      .product-price-detail {
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin-bottom: 30px;
+      }
+
+      .product-stock {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+
+      .stock-badge {
+        padding: 5px 10px;
+        background-color: var(--gray-light);
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .stock-badge.in-stock {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+      }
+
+      .stock-badge.low-stock {
+        background-color: #fff8e1;
+        color: #ff8f00;
+      }
+
+      .product-actions-detail {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 40px;
+      }
+
+      .product-tabs {
+        margin-top: 60px;
+      }
+
+      .tab-header {
+        display: flex;
+        border-bottom: 1px solid var(--gray-medium);
+      }
+
+      .tab-btn {
+        padding: 15px 30px;
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        font-family: var(--font-serif);
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .tab-btn.active {
+        border-bottom-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .tab-content {
+        padding: 30px 0;
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .spec-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .spec-table tr:nth-child(even) {
+        background-color: var(--gray-light);
+      }
+
+      .spec-table th,
+      .spec-table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid var(--gray-medium);
+      }
+
+      .spec-table th {
+        font-family: var(--font-serif);
+        width: 30%;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 1200px) {
+        .grid-4 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .products-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .brand-spotlight {
+          flex-direction: column;
+        }
+
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 992px) {
+        .section {
+          padding: 60px 0;
+        }
+
+        .section-title {
+          font-size: 2rem;
+          margin-bottom: 40px;
+        }
+
+        .modal-content {
+          flex-direction: column;
+        }
+
+        .shop-container {
+          flex-direction: column;
+        }
+
+        .shop-sidebar {
+          width: 100%;
+        }
+
+        .product-container {
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-list {
+          display: none;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .hero-title {
+          font-size: 3rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.2rem;
+        }
+
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .journal-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          gap: 20px;
+          align-items: center;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .section {
+          padding: 40px 0;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+        }
+
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: 1fr;
+        }
+
+        .product-actions-detail {
+          flex-direction: column;
+        }
+
+        .tab-header {
+          overflow-x: auto;
+          white-space: nowrap;
+          padding-bottom: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container header-container">
+        <a href="index.html" class="logo">Horologie<span>va</span></a>
+
+        <button class="mobile-menu-btn">☰</button>
+
+        <nav>
+          <ul class="nav-list">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="shop.html" class="nav-link">Shop</a></li>
+            <li><a href="brands.html" class="nav-link">Brands</a></li>
+            <li><a href="journal.html" class="nav-link">Journal</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-icons">
+          <span class="nav-icon">🔍</span>
+          <span class="nav-icon">❤️</span>
+          <span class="nav-icon">🛒</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <video autoplay muted loop class="hero-video">
+        <source
+          src="https://videos.pexels.com/video-files/2421545/2421545-uhd_2560_1440_30fps.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support the video tag.
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Where Time Tells a Story</h1>
+        <p class="hero-subtitle">
+          Discover the finest selection of mechanical artistry from the world's
+          most revered watchmakers
+        </p>
+        <a href="shop.html" class="btn btn-primary">Explore Collections</a>
+      </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Featured Collections</h2>
+        <div class="grid grid-3">
+          <div class="collection-card">
+            <img
+              src="https://i.pinimg.com/1200x/02/0d/07/020d07ab65bb41e5a91c9f4bce7b4ecb.jpg"
+              alt="Diver's Watches"
+              class="collection-img"
+            />
+            <div class="collection-overlay">
+              <h3 class="collection-name">Diver's Watches</h3>
+              <p class="collection-desc">
+                Built for the depths with uncompromising precision
+              </p>
+            </div>
+          </div>
+          <div class="collection-card">
+            <img
+              src="https://i.pinimg.com/1200x/e2/97/b2/e297b27b8b3f4bec92569fc22ff4d0b6.jpg"
+              alt="Dress Watches"
+              class="collection-img"
+            />
+            <div class="collection-overlay">
+              <h3 class="collection-name">Dress Watches</h3>
+              <p class="collection-desc">Elegance refined to its purest form</p>
+            </div>
+          </div>
+          <div class="collection-card">
+            <img
+              src="https://i.pinimg.com/736x/eb/65/27/eb65272a809e1920a943479ff939e32d.jpg"
+              alt="Aviator Watches"
+              class="collection-img"
+            />
+            <div class="collection-overlay">
+              <h3 class="collection-name">Aviator Watches</h3>
+              <p class="collection-desc">
+                Instruments born from the golden age of aviation
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="section new-arrivals">
+      <div class="container">
+        <h2 class="section-title">New Arrivals</h2>
+        <div class="product-slider">
+          <button class="slider-btn slider-prev">❮</button>
+          <div class="slider-container">
+            <div class="slider-track">
+              <div class="product-card">
+                <div class="product-img-container">
+                  <img
+                    src="https://i.pinimg.com/736x/b2/33/d9/b233d97a6143dc1e7baccb538b4e44e6.jpg"
+                    alt="Chronograph Watch"
+                    class="product-img"
+                  />
+                  <span class="product-badge">New</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-brand">A. Lange & Söhne</p>
+                  <h3 class="product-name">1815 Chronograph</h3>
+                  <p class="product-price">$42,500</p>
+                  <div class="product-actions">
+                    <button class="quick-view-btn">Quick View</button>
+                    <button class="add-to-cart-btn">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card">
+                <div class="product-img-container">
+                  <img
+                    src="https://i.pinimg.com/1200x/41/52/5d/41525deb16ff96fb9f8d6569f120fe4b.jpg"
+                    alt="Diver Watch"
+                    class="product-img"
+                  />
+                </div>
+                <div class="product-info">
+                  <p class="product-brand">Blancpain</p>
+                  <h3 class="product-name">Fifty Fathoms</h3>
+                  <p class="product-price">$14,500</p>
+                  <div class="product-actions">
+                    <button class="quick-view-btn">Quick View</button>
+                    <button class="add-to-cart-btn">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card">
+                <div class="product-img-container">
+                  <img
+                    src="https://i.pinimg.com/736x/dd/a6/2a/dda62a139cf181ac45236d3e9203cd8a.jpg"
+                    alt="Dress Watch"
+                    class="product-img"
+                  />
+                  <span class="product-badge">Limited</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-brand">Patek Philippe</p>
+                  <h3 class="product-name">Calatrava</h3>
+                  <p class="product-price">$29,800</p>
+                  <div class="product-actions">
+                    <button class="quick-view-btn">Quick View</button>
+                    <button class="add-to-cart-btn">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card">
+                <div class="product-img-container">
+                  <img
+                    src="https://i.pinimg.com/736x/68/3f/0b/683f0bb99ffb52197df9be53606e6cda.jpg"
+                    alt="GMT Watch"
+                    class="product-img"
+                  />
+                </div>
+                <div class="product-info">
+                  <p class="product-brand">Rolex</p>
+                  <h3 class="product-name">GMT-Master II</h3>
+                  <p class="product-price">$10,700</p>
+                  <div class="product-actions">
+                    <button class="quick-view-btn">Quick View</button>
+                    <button class="add-to-cart-btn">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card">
+                <div class="product-img-container">
+                  <img
+                    src="https://i.pinimg.com/1200x/c4/a6/b2/c4a6b2a82e23ce242b9d67f7fa2f1c9e.jpg"
+                    alt="Tourbillon Watch"
+                    class="product-img"
+                  />
+                  <span class="product-badge">Exclusive</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-brand">Breguet</p>
+                  <h3 class="product-name">Classique Tourbillon</h3>
+                  <p class="product-price">$125,000</p>
+                  <div class="product-actions">
+                    <button class="quick-view-btn">Quick View</button>
+                    <button class="add-to-cart-btn">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="slider-btn slider-next">❯</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Spotlight -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Brand Spotlight</h2>
+        <div class="brand-spotlight">
+          <div class="brand-logo-container">
+            <img
+              src="https://i.pinimg.com/1200x/14/ec/31/14ec31545903d27b14d9a8c835053fd1.jpg"
+              alt="Patek Philippe"
+              class="brand-logo"
+            />
+          </div>
+          <div class="brand-info">
+            <h3 class="brand-name">Patek Philippe</h3>
+            <p class="brand-desc">
+              Since 1839, Patek Philippe has maintained its reputation as one of
+              the world's most prestigious watch manufacturers. Each timepiece
+              is crafted with generations in mind, embodying the pinnacle of
+              Swiss watchmaking tradition and innovation. The company remains
+              the last family-owned independent watch manufacturer in Geneva.
+            </p>
+            <a href="brands/patek-philippe.html" class="btn btn-outline"
+              >Discover the Heritage</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- From The Journal -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">From The Journal</h2>
+        <div class="journal-grid">
+          <article class="journal-card">
+            <center>
+              <img
+                src="https://i.pinimg.com/736x/c1/f6/69/c1f669fb5f5d251b135c55b67ca8c5e0.jpg"
+                alt="Watchmaking"
+                class="journal-img"
+              />
+            </center>
+            <div class="journal-content">
+              <p class="journal-date">June 15, 2023</p>
+              <h3 class="journal-title">
+                The Art of Hand-Engraving Watch Movements
+              </h3>
+              <p class="journal-excerpt">
+                Discover the centuries-old techniques that transform mechanical
+                movements into works of art...
+              </p>
+              <a href="journal/hand-engraving.html" class="read-more"
+                >Read More</a
+              >
+            </div>
+          </article>
+          <article class="journal-card">
+            <center>
+              <img
+                src="https://i.pinimg.com/1200x/6f/68/0d/6f680d603097bd50623341b043fbb23f.jpg"
+                alt="Watch History"
+                class="journal-img"
+              />
+            </center>
+            <div class="journal-content">
+              <p class="journal-date">May 28, 2023</p>
+              <h3 class="journal-title">A Brief History of the Chronograph</h3>
+              <p class="journal-excerpt">
+                From early racing timers to modern moonphase complications,
+                trace the evolution of this iconic function...
+              </p>
+              <a href="journal/chronograph-history.html" class="read-more"
+                >Read More</a
+              >
+            </div>
+          </article>
+          <article class="journal-card">
+            <center>
+              <img
+                src="https://i.pinimg.com/736x/bb/1c/be/bb1cbe678a0dd179785a3624d8218b19.jpg"
+                alt="Watch Care"
+                class="journal-img"
+              />
+            </center>
+            <div class="journal-content">
+              <p class="journal-date">April 12, 2023</p>
+              <h3 class="journal-title">Caring for Your Mechanical Watch</h3>
+              <p class="journal-excerpt">
+                Expert tips to ensure your timepiece maintains its precision and
+                beauty for decades to come...
+              </p>
+              <a href="journal/watch-care.html" class="read-more">Read More</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+      <div class="container">
+        <h2 class="section-title">Collector's Voices</h2>
+        <div class="testimonial-slider">
+          <div class="testimonial-slide active">
+            <p class="testimonial-quote">
+              "Horologieva's curation is impeccable. They introduced me to
+              independent watchmakers I'd never discovered on my own, and their
+              authentication process gave me complete peace of mind for my first
+              six-figure purchase."
+            </p>
+            <p class="testimonial-author">James Rutherford</p>
+            <p class="testimonial-role">Collector since 1998</p>
+          </div>
+          <div class="testimonial-slide">
+            <p class="testimonial-quote">
+              "The Watch Finder quiz matched me with a piece that perfectly
+              suits both my lifestyle and aesthetic preferences. It's become my
+              daily wear and a constant conversation starter."
+            </p>
+            <p class="testimonial-author">Sophia Chen</p>
+            <p class="testimonial-role">First-time buyer</p>
+          </div>
+          <div class="testimonial-slide">
+            <p class="testimonial-quote">
+              "As a woman entering what's often seen as a male-dominated hobby,
+              I appreciated Horologieva's inclusive approach and their spotlight
+              on exceptional women's complications beyond just 'smaller men's
+              watches'."
+            </p>
+            <p class="testimonial-author">Elena Rodriguez</p>
+            <p class="testimonial-role">Women's Watch Enthusiast</p>
+          </div>
+          <div class="testimonial-dots">
+            <span class="testimonial-dot active"></span>
+            <span class="testimonial-dot"></span>
+            <span class="testimonial-dot"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h3 class="footer-title">Horologie<span>va</span></h3>
+            <p>
+              Where Time Tells a Story. Our boutique brings together the finest
+              selection of mechanical artistry from the world's most revered
+              watchmakers.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-title">Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="index.html" class="footer-link">Home</a></li>
+              <li><a href="shop.html" class="footer-link">Shop</a></li>
+              <li><a href="brands.html" class="footer-link">Brands</a></li>
+              <li><a href="journal.html" class="footer-link">Journal</a></li>
+              <li><a href="about.html" class="footer-link">About Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-title">Customer Service</h3>
+            <ul class="footer-links">
+              <li><a href="contact.html" class="footer-link">Contact Us</a></li>
+              <li>
+                <a href="shipping.html" class="footer-link"
+                  >Shipping & Returns</a
+                >
+              </li>
+              <li><a href="warranty.html" class="footer-link">Warranty</a></li>
+              <li><a href="faq.html" class="footer-link">FAQ</a></li>
+              <li><a href="careers.html" class="footer-link">Careers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col footer-newsletter">
+            <h3 class="footer-title">Newsletter</h3>
+            <p>
+              Subscribe to receive updates, access to exclusive deals, and
+              horology insights.
+            </p>
+            <form class="newsletter-form">
+              <input
+                type="email"
+                placeholder="Your email address"
+                class="newsletter-input"
+                required
+              />
+              <button type="submit" class="newsletter-btn">→</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2023 Horologieva. All rights reserved.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">YouTube</a>
+            <a href="#" class="social-link">Pinterest</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div class="modal" id="quickViewModal">
+      <div class="modal-container">
+        <span class="modal-close">&times;</span>
+        <div class="modal-content">
+          <div class="modal-images">
+            <img
+              src="https://example.com/watch1.jpg"
+              alt="A. Lange & Söhne 1815 Chronograph"
+              class="modal-main-img"
+            />
+            <div class="modal-thumbnails">
+              <img
+                src="https://example.com/watch1-thumb1.jpg"
+                alt="Thumbnail 1"
+                class="modal-thumbnail"
+              />
+              <img
+                src="https://example.com/watch1-thumb2.jpg"
+                alt="Thumbnail 2"
+                class="modal-thumbnail"
+              />
+              <img
+                src="https://example.com/watch1-thumb3.jpg"
+                alt="Thumbnail 3"
+                class="modal-thumbnail"
+              />
+              <img
+                src="https://example.com/watch1-thumb4.jpg"
+                alt="Thumbnail 4"
+                class="modal-thumbnail"
+              />
+            </div>
+          </div>
+          <div class="modal-info">
+            <p class="modal-brand">A. Lange & Söhne</p>
+            <h3 class="modal-name">1815 Chronograph</h3>
+            <p class="modal-price">$42,500</p>
+            <p class="modal-desc">
+              The 1815 Chronograph pays tribute to Ferdinand A. Lange's birth
+              year while exemplifying Saxony's watchmaking artistry. This
+              manually wound chronograph features an in-house movement with a
+              precisely jumping minute counter and classic pulsometer scale.
+            </p>
+            <div class="modal-actions">
+              <div class="quantity-selector">
+                <button class="quantity-btn">-</button>
+                <input type="number" value="1" min="1" class="quantity-input" />
+                <button class="quantity-btn">+</button>
+              </div>
+              <button class="wishlist-btn">❤️ Wishlist</button>
+            </div>
+            <button class="btn btn-primary">Add to Cart</button>
+            <div class="modal-specs">
+              <div class="spec-row">
+                <span class="spec-name">Movement</span>
+                <span class="spec-value">Manual-winding L951.5</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-name">Case Material</span>
+                <span class="spec-value">18k Pink Gold</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-name">Case Size</span>
+                <span class="spec-value">39.5mm</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-name">Water Resistance</span>
+                <span class="spec-value">30m</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-name">Power Reserve</span>
+                <span class="spec-value">60 hours</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shop Page -->
+    <div id="shopPage" style="display: none">
+      <section class="shop-header">
+        <div class="container">
+          <h1 class="section-title">The Collection</h1>
+          <p>
+            Discover over 200 meticulously curated timepieces from the world's
+            finest watchmakers
+          </p>
+        </div>
+      </section>
+
+      <section class="shop-container">
+        <div class="container">
+          <aside class="shop-sidebar">
+            <div class="filter-section">
+              <h3 class="filter-title">Filter By</h3>
+
+              <div class="filter-group">
+                <span class="filter-group-title">Brand</span>
+                <div class="filter-options">
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="patek-philippe"
+                    />
+                    Patek Philippe
+                  </label>
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="a-lange-sohne"
+                    />
+                    A. Lange & Söhne
+                  </label>
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="rolex"
+                    />
+                    Rolex
+                  </label>
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="audemars-piguet"
+                    />
+                    Audemars Piguet
+                  </label>
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="vacheron-constantin"
+                    />
+                    Vacheron Constantin
+                  </label>
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="jaeger-lecoultre"
+                    />
+                    Jaeger-LeCoultre
+                  </label>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <span class="filter-group-title">Price Range</span>
+                <div class="price-range">
+                  <div class="price-range-fill"></div>
+                  <div class="price-handle min"></div>
+                  <div class="price-handle max"></div>
+                </div>
+                <div class="price-values">
+                  <span>$1,000</span>
+                  <span>$250,000</span>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <span class="filter-group-title">Movement</span>
+                <div class="filter-options">
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="automatic"
+                    />
+                    Automatic
+                  </label>
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="manual"
+                    />
+                    Manual-Winding
+                  </label>
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="quartz"
+                    />
+                    Quartz
+                  </label>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <span class="filter-group-title">Case Size</span>
+                <div class="filter-options">
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="small"
+                    />
+                    <38mm
+                  </label>
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="medium"
+                    />
+                    38-41mm
+                  </label>
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="large"
+                    />
+                    >41mm
+                  </label>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <span class="filter-group-title">Features</span>
+                <div class="filter-options">
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="chronograph"
+                    />
+                    Chronograph
+                  </label>
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="gmt"
+                    />
+                    GMT
+                  </label>
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="moonphase"
+                    />
+                    Moonphase
+                  </label>
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="tourbillon"
+                    />
+                    Tourbillon
+                  </label>
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox"
+                      value="perpetual"
+                    />
+                    Perpetual Calendar
+                  </label>
+                </div>
+              </div>
+
+              <button
+                class="btn btn-primary"
+                style="width: 100%; margin-top: 20px"
+              >
+                Apply Filters
+              </button>
+              <button
+                class="btn btn-outline"
+                style="width: 100%; margin-top: 10px"
+              >
+                Reset All
+              </button>
+            </div>
+          </aside>
+
+          <main class="shop-main">
+            <div class="shop-toolbar">
+              <div class="view-options">
+                <button class="view-btn active" data-view="grid">☷</button>
+                <button class="view-btn" data-view="list">☰</button>
+              </div>
+              <div>
+                <label>Sort By:</label>
+                <select class="sort-select">
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="newest">Newest Arrivals</option>
+                  <option value="popular">Most Popular</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="products-grid" id="productsView">
+              <!-- Products will be loaded here dynamically -->
+            </div>
+
+            <div class="load-more">
+              <button class="btn btn-outline">Load More</button>
+            </div>
+          </main>
+        </div>
+      </section>
+    </div>
+
+    <!-- Product Detail Page -->
+    <div id="productDetailPage" style="display: none">
+      <section class="product-detail">
+        <div class="container product-container">
+          <div class="product-gallery">
+            <img
+              src="https://example.com/watch1-detail.jpg"
+              alt="A. Lange & Söhne 1815 Chronograph"
+              class="product-main-img"
+              id="productMainImg"
+            />
+            <div class="product-thumbnails">
+              <img
+                src="https://example.com/watch1-thumb1.jpg"
+                alt="Thumbnail 1"
+                class="product-thumbnail"
+              />
+              <img
+                src="https://example.com/watch1-thumb2.jpg"
+                alt="Thumbnail 2"
+                class="product-thumbnail"
+              />
+              <img
+                src="https://example.com/watch1-thumb3.jpg"
+                alt="Thumbnail 3"
+                class="product-thumbnail"
+              />
+              <img
+                src="https://example.com/watch1-thumb4.jpg"
+                alt="Thumbnail 4"
+                class="product-thumbnail"
+              />
+              <img
+                src="https://example.com/watch1-thumb5.jpg"
+                alt="Thumbnail 5"
+                class="product-thumbnail"
+              />
+            </div>
+          </div>
+
+          <div class="product-info-detail">
+            <p class="product-brand-detail">
+              <a href="brands/a-lange-sohne.html">A. Lange & Söhne</a>
+            </p>
+            <h1 class="product-name-detail">1815 Chronograph</h1>
+            <p class="product-price-detail">$42,500</p>
+
+            <div class="product-stock">
+              <span class="stock-badge in-stock">In Stock</span>
+              <span id="stockWarning">Only 2 left!</span>
+            </div>
+
+            <div class="product-actions-detail">
+              <div class="quantity-selector">
+                <button class="quantity-btn">-</button>
+                <input type="number" value="1" min="1" class="quantity-input" />
+                <button class="quantity-btn">+</button>
+              </div>
+              <button class="btn btn-primary">Add to Cart</button>
+              <button class="wishlist-btn">❤️ Add to Wishlist</button>
+            </div>
+
+            <div class="product-tabs">
+              <div class="tab-header">
+                <button class="tab-btn active" data-tab="description">
+                  Description
+                </button>
+                <button class="tab-btn" data-tab="specifications">
+                  Specifications
+                </button>
+                <button class="tab-btn" data-tab="brand">Brand Story</button>
+                <button class="tab-btn" data-tab="shipping">
+                  Shipping & Returns
+                </button>
+              </div>
+
+              <div class="tab-content active" id="description">
+                <p>
+                  The 1815 Chronograph pays tribute to Ferdinand A. Lange's
+                  birth year while exemplifying Saxony's watchmaking artistry.
+                  This manually wound chronograph features an in-house movement
+                  with a precisely jumping minute counter and classic pulsometer
+                  scale.
+                </p>
+                <p>
+                  The 18k pink gold case measures 39.5mm in diameter, housing a
+                  silvered dial with railway track minute scale and Arabic
+                  numerals. The blued steel hands complement the pulsometer
+                  scale, while the sapphire caseback reveals the exquisite
+                  L951.5 movement with its column wheel and horizontal clutch.
+                </p>
+                <p>
+                  Limited to just 200 pieces worldwide, this reference
+                  represents one of A. Lange & Söhne's most refined chronograph
+                  executions.
+                </p>
+              </div>
+
+              <div class="tab-content" id="specifications">
+                <table class="spec-table">
+                  <tr>
+                    <th>Reference Number</th>
+                    <td>414.031</td>
+                  </tr>
+                  <tr>
+                    <th>Movement</th>
+                    <td>Manual-winding L951.5</td>
+                  </tr>
+                  <tr>
+                    <th>Functions</th>
+                    <td>
+                      Hours, minutes, small seconds, chronograph with jumping
+                      minute counter, pulsometer scale
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Case Material</th>
+                    <td>18k Pink Gold</td>
+                  </tr>
+                  <tr>
+                    <th>Case Diameter</th>
+                    <td>39.5mm</td>
+                  </tr>
+                  <tr>
+                    <th>Case Thickness</th>
+                    <td>11.0mm</td>
+                  </tr>
+                  <tr>
+                    <th>Water Resistance</th>
+                    <td>30 meters</td>
+                  </tr>
+                  <tr>
+                    <th>Dial</th>
+                    <td>Silvered with printed Arabic numerals</td>
+                  </tr>
+                  <tr>
+                    <th>Strap</th>
+                    <td>
+                      Hand-stitched alligator leather with 18k pink gold buckle
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Power Reserve</th>
+                    <td>60 hours</td>
+                  </tr>
+                  <tr>
+                    <th>Warranty</th>
+                    <td>2 years</td>
+                  </tr>
+                </table>
+              </div>
+
+              <div class="tab-content" id="brand">
+                <p>
+                  A. Lange & Söhne represents the pinnacle of German
+                  watchmaking, with roots tracing back to 1845 when Ferdinand
+                  Adolph Lange established his manufactory in Glashütte. After
+                  the company's dissolution following World War II, it was
+                  reborn in 1990 by Walter Lange, Ferdinand's great-grandson.
+                </p>
+                <p>
+                  Today, the brand is renowned for its extraordinary movements
+                  featuring German silver plates, hand-engraved balance cocks,
+                  and proprietary escapements. Each watch undergoes two
+                  assemblies and extensive regulation to meet the brand's
+                  exacting standards.
+                </p>
+                <p>
+                  The 1815 collection honors Ferdinand A. Lange's birth year
+                  while embodying the traditional design codes of Saxon
+                  watchmaking - clean dials with railway track minutes scales
+                  and Arabic numerals.
+                </p>
+              </div>
+
+              <div class="tab-content" id="shipping">
+                <p>
+                  <strong>Shipping:</strong> All watches are shipped via insured
+                  express courier with signature required. Delivery typically
+                  occurs within 3-5 business days for domestic orders and 5-10
+                  business days for international shipments. You will receive
+                  tracking information once your order ships.
+                </p>
+                <p>
+                  <strong>Returns:</strong> We offer a 7-day return policy from
+                  the date of delivery. The watch must be in unworn condition
+                  with all original packaging and papers. Returns are subject to
+                  a 5% restocking fee, except in cases of verified authenticity
+                  issues.
+                </p>
+                <p>
+                  <strong>Authenticity Guarantee:</strong> Every watch undergoes
+                  a 27-point inspection by our master watchmakers and comes with
+                  our lifetime authenticity guarantee.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.querySelector(".mobile-menu-btn");
+      const navList = document.querySelector(".nav-list");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        navList.style.display =
+          navList.style.display === "flex" ? "none" : "flex";
+      });
+
+      // Header Scroll Effect
+      const header = document.querySelector(".header");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 100) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
+        }
+      });
+
+      // Collection Card Animation
+      const collectionCards = document.querySelectorAll(".collection-card");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const overlay = entry.target.querySelector(".collection-overlay");
+              const name = overlay.querySelector(".collection-name");
+              const desc = overlay.querySelector(".collection-desc");
+
+              name.style.transform = "translateY(0)";
+              name.style.opacity = "1";
+
+              desc.style.transform = "translateY(0)";
+              desc.style.opacity = "1";
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      collectionCards.forEach((card) => {
+        observer.observe(card);
+      });
+
+      // Product Slider
+      const sliderTrack = document.querySelector(".slider-track");
+      const sliderPrev = document.querySelector(".slider-prev");
+      const sliderNext = document.querySelector(".slider-next");
+      const productCards = document.querySelectorAll(".product-card");
+      const cardWidth = productCards[0].offsetWidth + 20; // width + gap
+      let currentPosition = 0;
+      const maxPosition = -(cardWidth * (productCards.length - 3));
+
+      sliderNext.addEventListener("click", () => {
+        if (currentPosition > maxPosition) {
+          currentPosition -= cardWidth;
+          sliderTrack.style.transform = `translateX(${currentPosition}px)`;
+        }
+      });
+
+      sliderPrev.addEventListener("click", () => {
+        if (currentPosition < 0) {
+          currentPosition += cardWidth;
+          sliderTrack.style.transform = `translateX(${currentPosition}px)`;
+        }
+      });
+
+      // Testimonial Slider
+      const testimonialSlides = document.querySelectorAll(".testimonial-slide");
+      const testimonialDots = document.querySelectorAll(".testimonial-dot");
+      let currentSlide = 0;
+
+      function showTestimonialSlide(index) {
+        testimonialSlides.forEach((slide) => slide.classList.remove("active"));
+        testimonialDots.forEach((dot) => dot.classList.remove("active"));
+
+        testimonialSlides[index].classList.add("active");
+        testimonialDots[index].classList.add("active");
+      }
+
+      testimonialDots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+          currentSlide = index;
+          showTestimonialSlide(currentSlide);
+        });
+      });
+
+      setInterval(() => {
+        currentSlide = (currentSlide + 1) % testimonialSlides.length;
+        showTestimonialSlide(currentSlide);
+      }, 5000);
+
+      // Quick View Modal
+      const quickViewModal = document.getElementById("quickViewModal");
+      const quickViewBtns = document.querySelectorAll(".quick-view-btn");
+      const modalClose = document.querySelector(".modal-close");
+      const modalThumbnails = document.querySelectorAll(".modal-thumbnail");
+      const modalMainImg = document.querySelector(".modal-main-img");
+
+      quickViewBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          quickViewModal.classList.add("active");
+          document.body.style.overflow = "hidden";
+        });
+      });
+
+      modalClose.addEventListener("click", () => {
+        quickViewModal.classList.remove("active");
+        document.body.style.overflow = "auto";
+      });
+
+      modalThumbnails.forEach((thumbnail) => {
+        thumbnail.addEventListener("click", () => {
+          modalMainImg.src = thumbnail.src.replace("-thumb", "");
+        });
+      });
+
+      // Shop Page View Toggle
+      const viewBtns = document.querySelectorAll(".view-btn");
+      const productsView = document.getElementById("productsView");
+
+      viewBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          viewBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          if (btn.dataset.view === "grid") {
+            productsView.className = "products-grid";
+          } else {
+            productsView.className = "products-list";
+          }
+        });
+      });
+
+      // Product Detail Page Tabs
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tabId = btn.dataset.tab;
+
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          tabContents.forEach((c) => c.classList.remove("active"));
+
+          btn.classList.add("active");
+          document.getElementById(tabId).classList.add("active");
+        });
+      });
+
+      // Product Detail Thumbnail Navigation
+      const productThumbnails = document.querySelectorAll(".product-thumbnail");
+      const productMainImg = document.getElementById("productMainImg");
+
+      productThumbnails.forEach((thumbnail) => {
+        thumbnail.addEventListener("click", () => {
+          productMainImg.src = thumbnail.src.replace("-thumb", "");
+        });
+      });
+
+      // Quantity Selector
+      const quantityBtns = document.querySelectorAll(".quantity-btn");
+
+      quantityBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = btn.parentElement.querySelector(".quantity-input");
+          let value = parseInt(input.value);
+
+          if (btn.textContent === "+" && value < 10) {
+            input.value = value + 1;
+          } else if (btn.textContent === "-" && value > 1) {
+            input.value = value - 1;
+          }
+        });
+      });
+
+      // Price Range Slider
+      const priceRange = document.querySelector(".price-range");
+      const priceRangeFill = document.querySelector(".price-range-fill");
+      const minHandle = document.querySelector(".price-handle.min");
+      const maxHandle = document.querySelector(".price-handle.max");
+      const minValue = document.querySelector(".price-values span:first-child");
+      const maxValue = document.querySelector(".price-values span:last-child");
+
+      let isDragging = false;
+      let activeHandle = null;
+
+      function updatePriceRange() {
+        const minPos = parseInt(minHandle.style.left || "0");
+        const maxPos = parseInt(maxHandle.style.left || "100");
+
+        priceRangeFill.style.left = `${minPos}%`;
+        priceRangeFill.style.right = `${100 - maxPos}%`;
+
+        minValue.textContent = `$${Math.round(1000 + minPos * 2400)}`;
+        maxValue.textContent = `$${Math.round(1000 + maxPos * 2400)}`;
+      }
+
+      function handleMouseDown(e) {
+        isDragging = true;
+        activeHandle = e.target;
+        document.addEventListener("mousemove", handleMouseMove);
+        document.addEventListener("mouseup", handleMouseUp);
+      }
+
+      function handleMouseMove(e) {
+        if (!isDragging) return;
+
+        const rect = priceRange.getBoundingClientRect();
+        let pos = ((e.clientX - rect.left) / rect.width) * 100;
+        pos = Math.max(0, Math.min(100, pos));
+
+        if (activeHandle === minHandle) {
+          const maxPos = parseInt(maxHandle.style.left || "100");
+          pos = Math.min(pos, maxPos - 5);
+          minHandle.style.left = `${pos}%`;
+        } else {
+          const minPos = parseInt(minHandle.style.left || "0");
+          pos = Math.max(pos, minPos + 5);
+          maxHandle.style.left = `${pos}%`;
+        }
+
+        updatePriceRange();
+      }
+
+      function handleMouseUp() {
+        isDragging = false;
+        activeHandle = null;
+        document.removeEventListener("mousemove", handleMouseMove);
+        document.removeEventListener("mouseup", handleMouseUp);
+      }
+
+      minHandle.addEventListener("mousedown", handleMouseDown);
+      maxHandle.addEventListener("mousedown", handleMouseDown);
+
+      // Initialize price range
+      minHandle.style.left = "0%";
+      maxHandle.style.left = "100%";
+      updatePriceRange();
+
+      // Stock Warning
+      const stockWarning = document.getElementById("stockWarning");
+
+      function checkStock() {
+        // In a real implementation, this would check actual stock from an API
+        const stock = 2; // Example low stock
+
+        if (stock <= 3) {
+          stockWarning.style.display = "inline";
+          stockWarning.style.color = "#d32f2f";
+          stockWarning.style.fontWeight = "600";
+        } else {
+          stockWarning.style.display = "none";
+        }
+      }
+
+      checkStock();
+
+      // Lazy Loading Images
+      const lazyImages = document.querySelectorAll("img[data-src]");
+
+      const lazyObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            img.removeAttribute("data-src");
+            lazyObserver.unobserve(img);
+          }
+        });
+      });
+
+      lazyImages.forEach((img) => {
+        lazyObserver.observe(img);
+      });
+
+      // Watch Finder Quiz
+      const watchFinderBtn = document.createElement("button");
+      watchFinderBtn.className = "btn btn-primary";
+      watchFinderBtn.textContent = "Find Your Perfect Watch";
+      watchFinderBtn.style.display = "block";
+      watchFinderBtn.style.margin = "40px auto";
+      watchFinderBtn.style.maxWidth = "300px";
+
+      watchFinderBtn.addEventListener("click", () => {
+        alert(
+          "Watch Finder Quiz would open here with questions about style preferences, budget, and features to recommend suitable watches.",
+        );
+      });
+
+      document
+        .querySelector(".testimonials .container")
+        .appendChild(watchFinderBtn);
+
+      // Add to Cart Functionality
+      const addToCartBtns = document.querySelectorAll(".add-to-cart-btn");
+
+      addToCartBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          // In a real implementation, this would add the product to the cart
+          alert("Product added to cart!");
+        });
+      });
+
+      // Search Functionality
+      const searchIcon = document.querySelector(".nav-icon:first-child");
+
+      searchIcon.addEventListener("click", () => {
+        const searchInput = document.createElement("input");
+        searchInput.type = "text";
+        searchInput.placeholder = "Search watches...";
+        searchInput.style.position = "absolute";
+        searchInput.style.right = "80px";
+        searchInput.style.top = "50%";
+        searchInput.style.transform = "translateY(-50%)";
+        searchInput.style.padding = "8px 12px";
+        searchInput.style.border = "1px solid var(--gray-medium)";
+
+        searchIcon.parentElement.appendChild(searchInput);
+        searchInput.focus();
+
+        searchInput.addEventListener("blur", () => {
+          searchInput.remove();
+        });
+
+        searchInput.addEventListener("keyup", (e) => {
+          if (e.key === "Enter") {
+            alert(`Searching for: ${searchInput.value}`);
+            searchInput.blur();
+          }
+        });
+      });
+
+      // Newsletter Form
+      const newsletterForm = document.querySelector(".newsletter-form");
+
+      newsletterForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = newsletterForm.querySelector("input").value;
+        alert(`Thank you for subscribing with ${email}!`);
+        newsletterForm.reset();
+      });
+
+      // Responsive Adjustments
+      function handleResponsive() {
+        if (window.innerWidth <= 768) {
+          // Mobile adjustments
+          navList.style.flexDirection = "column";
+          navList.style.position = "absolute";
+          navList.style.top = "100%";
+          navList.style.left = "0";
+          navList.style.width = "100%";
+          navList.style.backgroundColor = "var(--secondary)";
+          navList.style.padding = "20px";
+          navList.style.boxShadow = "0 4px 6px rgba(0, 0, 0, 0.1)";
+          navList.style.display = "none";
+        } else {
+          // Desktop adjustments
+          navList.style.display = "flex";
+          navList.style.flexDirection = "row";
+          navList.style.position = "static";
+          navList.style.backgroundColor = "transparent";
+          navList.style.padding = "0";
+          navList.style.boxShadow = "none";
+        }
+      }
+
+      window.addEventListener("resize", handleResponsive);
+      handleResponsive();
+
+      // Product Comparison
+      const compareBtns = document.querySelectorAll(".add-to-compare-btn");
+      const compareArray = [];
+      const maxCompareItems = 3;
+
+      compareBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const productId = btn.dataset.productId;
+          const index = compareArray.indexOf(productId);
+
+          if (index === -1) {
+            if (compareArray.length < maxCompareItems) {
+              compareArray.push(productId);
+              btn.textContent = "✓ Added to Compare";
+              btn.style.color = "var(--accent)";
+            } else {
+              alert(
+                `You can compare maximum ${maxCompareItems} products at a time.`,
+              );
+            }
+          } else {
+            compareArray.splice(index, 1);
+            btn.textContent = "+ Compare";
+            btn.style.color = "";
+          }
+
+          // Update compare button in header
+          const compareIcon = document.querySelector(".nav-icon:last-child");
+          if (compareArray.length > 0) {
+            compareIcon.textContent = `🛒 (${compareArray.length})`;
+          } else {
+            compareIcon.textContent = "🛒";
+          }
+        });
+      });
+
+      // Image Zoom Functionality
+      const zoomableImages = document.querySelectorAll(
+        ".product-main-img, .modal-main-img",
+      );
+
+      zoomableImages.forEach((img) => {
+        img.addEventListener("click", () => {
+          if (!img.classList.contains("zoomed")) {
+            img.classList.add("zoomed");
+            img.style.cursor = "zoom-out";
+            img.style.transform = "scale(2)";
+            img.style.transition = "transform 0.3s ease";
+          } else {
+            img.classList.remove("zoomed");
+            img.style.cursor = "zoom-in";
+            img.style.transform = "scale(1)";
+          }
+        });
+      });
+
+      // 360° Product Viewer (Concept)
+      const view360Btn = document.createElement("button");
+      view360Btn.className = "btn btn-outline";
+      view360Btn.textContent = "360° View";
+      view360Btn.style.marginTop = "20px";
+
+      view360Btn.addEventListener("click", () => {
+        alert(
+          "360° interactive product viewer would open here, allowing you to rotate the watch.",
+        );
+      });
+
+      document.querySelector(".product-actions-detail").appendChild(view360Btn);
+
+      // AR Try-On (Concept)
+      const arTryOnBtn = document.createElement("button");
+      arTryOnBtn.className = "btn btn-outline";
+      arTryOnBtn.textContent = "Try On in AR";
+      arTryOnBtn.style.marginTop = "10px";
+
+      arTryOnBtn.addEventListener("click", () => {
+        alert(
+          "AR try-on feature would open here, using your device camera to show how the watch looks on your wrist.",
+        );
+      });
+
+      document.querySelector(".product-actions-detail").appendChild(arTryOnBtn);
+
+      // Dynamic Product Loading
+      async function loadProducts() {
+        // In a real implementation, this would fetch products from an API
+        const products = [
+          {
+            id: 1,
+            brand: "A. Lange & Söhne",
+            name: "1815 Chronograph",
+            price: 42500,
+            image: "https://example.com/watch1.jpg",
+            movement: "Manual",
+            caseSize: 39.5,
+            features: ["Chronograph", "Pulsometer"],
+          },
+          {
+            id: 2,
+            brand: "Patek Philippe",
+            name: "Nautilus 5711",
+            price: 85000,
+            image: "https://example.com/watch2.jpg",
+            movement: "Automatic",
+            caseSize: 40,
+            features: ["Date", "Screw-down crown"],
+          },
+          // More products would be loaded here
+        ];
+
+        const productsView = document.getElementById("productsView");
+
+        products.forEach((product) => {
+          const productCard = document.createElement("div");
+          productCard.className = "product-card";
+          productCard.innerHTML = `
+                    <div class="product-img-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-brand">${product.brand}</p>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-price">$${product.price.toLocaleString()}</p>
+                        <div class="product-actions">
+                            <button class="quick-view-btn">Quick View</button>
+                            <button class="add-to-cart-btn">+</button>
+                        </div>
+                    </div>
+                `;
+
+          productsView.appendChild(productCard);
+        });
+      }
+
+      // Initialize the page
+      document.addEventListener("DOMContentLoaded", () => {
+        // Load initial products
+        loadProducts();
+
+        // Set up event listeners for dynamically loaded products
+        document.addEventListener("click", (e) => {
+          if (e.target.classList.contains("quick-view-btn")) {
+            quickViewModal.classList.add("active");
+            document.body.style.overflow = "hidden";
+          }
+
+          if (e.target.classList.contains("add-to-cart-btn")) {
+            alert("Product added to cart!");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
